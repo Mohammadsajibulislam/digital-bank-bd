@@ -129,6 +129,18 @@ export default function LoginPage() {
             ))}
           </div>
         </div>
+
+        <p className="mt-5 text-center text-xs text-slate-500">
+          Built by{" "}
+          <a
+            href="https://mohammadsajibulislam.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-700 hover:underline"
+          >
+            Mohammad Sajibul Islam
+          </a>
+        </p>
       </div>
     </main>
   );

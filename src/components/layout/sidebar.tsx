@@ -75,7 +75,15 @@ export default function Sidebar({ role }: { role: AppRole }) {
         </nav>
 
         <div className="border-t border-[#1e293b] px-5 py-4 text-xs text-[#64748b]">
-          Simulated banking system. No real money.
+          <p>Simulated banking system. No real money.</p>
+          <a
+            href="https://mohammadsajibulislam.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 block text-[#94a3b8] transition hover:text-white"
+          >
+            Built by Mohammad Sajibul Islam
+          </a>
         </div>
       </aside>
     </>

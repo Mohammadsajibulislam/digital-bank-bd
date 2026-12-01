@@ -6,9 +6,12 @@ A full-stack digital banking management system built with Next.js, PostgreSQL, P
 
 **[https://digital-bank-bd.vercel.app/](https://digital-bank-bd.vercel.app/)**
 
+[![Live Demo](<https://img.shields.io/badge/Live-Digital%20Bank%20BD-2563eb?style=for-the-badge&logo=vercel>)](https://digital-bank-bd.vercel.app/)
+
 ## Features
 
 ### Customer
+
 - View account balance and account details
 - Transfer money between accounts
 - Submit deposit and withdrawal requests
@@ -17,12 +20,14 @@ A full-stack digital banking management system built with Next.js, PostgreSQL, P
 - Download transaction and account statements
 
 ### Staff
+
 - Manage customers and open accounts
 - Review deposit and withdrawal requests
 - Forward loan applications for admin review
 - Review transaction flags and suspicious activity
 
 ### Admin
+
 - Manage accounts and customer status
 - Approve or reject deposit and withdrawal requests
 - Approve or reject loans and disburse approved loans
@@ -93,10 +98,10 @@ npm run lint     # Run ESLint
 
 The login page includes quick-fill buttons for demo accounts:
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@digitalbank.com` | `Admin@123` |
-| Staff | `staff@digitalbank.com` | `Staff@123` |
+| Role     | Email                        | Password         |
+| -------- | ---------------------------- | ---------------- |
+| Admin    | `admin@digitalbank.com`    | `Admin@123`    |
+| Staff    | `staff@digitalbank.com`    | `Staff@123`    |
 | Customer | `customer@digitalbank.com` | `Customer@123` |
 
 Demo credentials are intended for demonstration environments only.
