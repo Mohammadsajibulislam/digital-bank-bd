@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Digital Bank BD
+
+A full-stack digital banking management system built with Next.js, PostgreSQL, Prisma, and NextAuth.js.
+
+## Live Demo
+
+**[https://digital-bank-bd.vercel.app/](https://digital-bank-bd.vercel.app/)**
+
+## Features
+
+### Customer
+- View account balance and account details
+- Transfer money between accounts
+- Submit deposit and withdrawal requests
+- Apply for personal, home, car, education, or business loans
+- View transactions, loan repayment schedules, and notifications
+- Download transaction and account statements
+
+### Staff
+- Manage customers and open accounts
+- Review deposit and withdrawal requests
+- Forward loan applications for admin review
+- Review transaction flags and suspicious activity
+
+### Admin
+- Manage accounts and customer status
+- Approve or reject deposit and withdrawal requests
+- Approve or reject loans and disburse approved loans
+- Configure transfer limits, transaction limits, fees, and minimum balances
+- Monitor transactions, flags, notifications, and audit logs
+
+## Tech Stack
+
+- **Framework:** Next.js 16 App Router
+- **Language:** TypeScript
+- **UI:** React 19, Tailwind CSS 4
+- **Database:** PostgreSQL
+- **ORM:** Prisma 7
+- **Authentication:** Auth.js / NextAuth.js credentials provider
+- **State Management:** Redux Toolkit
+- **Charts:** Recharts
+- **PDF:** jsPDF
+- **Validation:** Zod
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+- A PostgreSQL database
+
+### Installation
+
+```bash
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+DIRECT_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+AUTH_SECRET="replace-with-a-random-secret"
+```
+
+Generate the Prisma client and apply the migrations:
+
+```bash
+npx prisma generate
+npx prisma migrate deploy
+npm run postinstall
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run start    # Run the production server
+npm run lint     # Run ESLint
+```
 
-## Learn More
+## Demo Accounts
 
-To learn more about Next.js, take a look at the following resources:
+The login page includes quick-fill buttons for demo accounts:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@digitalbank.com` | `Admin@123` |
+| Staff | `staff@digitalbank.com` | `Staff@123` |
+| Customer | `customer@digitalbank.com` | `Customer@123` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Demo credentials are intended for demonstration environments only.
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+├── app/          # Routes, pages, layouts, and API endpoints
+├── components/   # Shared layout and UI components
+├── features/     # Role-based feature components
+├── lib/          # Shared utilities and Prisma setup
+├── store/        # Redux store configuration
+├── auth.ts       # Authentication configuration
+└── proxy.ts      # Route protection and role redirects
+prisma/
+├── schema.prisma # Database models and enums
+└── migrations/   # Database migrations
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Security
+
+- Passwords and transaction PINs are stored as bcrypt hashes
+- API routes enforce authentication and role-based authorization
+- Customer sessions expire after 30 minutes
+- Financial values use fixed-point decimal database types
