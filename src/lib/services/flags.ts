@@ -55,7 +55,12 @@ export async function listFlags(
   const where: Prisma.TransactionFlagWhereInput = {
     ...(query.status ? { status: query.status } : {}),
     ...(query.txnId ? { transaction: { txnId: query.txnId } } : {}),
-    ...(viewer.role === "STAFF" && !query.txnId ? { raisedById: viewer.id } : {}),
+    // Staff may only read the flags they raised themselves, plus automatic
+    // SYSTEM flags. Before this, passing a txnId skipped the ownership filter,
+    // so any staff could read other staff's private flag notes for any txn.
+    ...(viewer.role === "STAFF"
+      ? { OR: [{ raisedById: viewer.id }, { source: "SYSTEM" }] }
+      : {}),
   };
   const [total, rows] = await Promise.all([
     prisma.transactionFlag.count({ where }),

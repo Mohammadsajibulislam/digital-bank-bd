@@ -36,8 +36,14 @@ class TransferRuleError extends HttpError {}
 const rule = (message: string) => new TransferRuleError(422, message);
 
 // "Karim Ahmed" -> "Karim A***"
+// Single-word name ("Rahim") -> "R***" so the only word is not leaked in full.
 export function maskName(name: string) {
-  const [first, ...rest] = name.trim().split(/\s+/);
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) {
+    return parts[0].length <= 1 ? "*" : `${parts[0][0]}***`;
+  }
+  const [first, ...rest] = parts;
   return [first, ...rest.map((part) => `${part[0]}***`)].join(" ");
 }
 

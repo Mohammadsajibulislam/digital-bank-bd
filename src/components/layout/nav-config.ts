@@ -5,6 +5,7 @@ import {
   FiHome,
   FiFlag,
   FiList,
+  FiLock,
   FiRepeat,
   FiSend,
   FiSettings,
@@ -27,6 +28,7 @@ export const NAV_ITEMS: Record<AppRole, NavItem[]> = {
     { label: "Transactions", href: "/customer/transactions", icon: FiList },
     { label: "Deposit & Withdraw", href: "/customer/requests", icon: FiRepeat },
     { label: "Loans", href: "/customer/loans", icon: FiBriefcase },
+    { label: "Security", href: "/customer/security", icon: FiLock },
   ],
   STAFF: [
     { label: "Dashboard", href: "/staff", icon: FiHome },
@@ -35,6 +37,7 @@ export const NAV_ITEMS: Record<AppRole, NavItem[]> = {
     { label: "Requests", href: "/staff/requests", icon: FiRepeat },
     { label: "Loans", href: "/staff/loans", icon: FiBriefcase },
     { label: "Flagged", href: "/staff/flags", icon: FiFlag },
+    { label: "Security", href: "/staff/security", icon: FiLock },
   ],
   ADMIN: [
     { label: "Dashboard", href: "/admin", icon: FiHome },
@@ -45,5 +48,6 @@ export const NAV_ITEMS: Record<AppRole, NavItem[]> = {
     { label: "Loans", href: "/admin/loans", icon: FiBriefcase },
     { label: "Flags", href: "/admin/flags", icon: FiFlag },
     { label: "Settings", href: "/admin/settings", icon: FiSettings },
+    { label: "Security", href: "/admin/security", icon: FiLock },
   ],
 };

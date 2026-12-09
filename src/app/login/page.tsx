@@ -100,17 +100,14 @@ export default function LoginPage() {
       <div className="login-content">
         <div className="login-card-wrap">
           <div className="login-logo-stage">
-            <span className="login-logo-halo" aria-hidden="true" />
-            <span className="login-logo-ring" aria-hidden="true" />
-            <span className="login-logo-ring-delayed" aria-hidden="true" />
             <div className="login-logo-float">
               <Image
-                src="/form-logo.png"
+                src="/formlogo.png"
                 alt="Digital Bank BD"
                 width={1263}
                 height={1245}
                 priority
-                sizes="108px"
+                sizes="144px"
                 className="login-logo-image"
               />
             </div>
