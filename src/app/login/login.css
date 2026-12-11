@@ -76,7 +76,7 @@
 
 .login-logo-stage {
   position: absolute;
-  top: 0;
+  top: 1.5rem;
   left: 50%;
   z-index: 2;
   display: grid;
@@ -124,7 +124,7 @@
     rgba(255, 255, 255, 0.97) 0%,
     rgba(245, 250, 255, 0.94) 100%
   );
-  padding: 4.75rem clamp(1.25rem, 4.2vw, 2.15rem) 1.35rem;
+  padding: 6.25rem clamp(1.25rem, 4.2vw, 2.15rem) 1.35rem;
   box-shadow:
     0 34px 80px -24px rgba(2, 14, 40, 0.7),
     0 12px 32px -12px rgba(2, 14, 40, 0.4),
@@ -378,7 +378,7 @@ html.dark .login-demo-active {
 
   .login-card {
     border-radius: 1.5rem;
-    padding-top: 4.25rem;
+    padding-top: 5rem;
   }
 }
 
